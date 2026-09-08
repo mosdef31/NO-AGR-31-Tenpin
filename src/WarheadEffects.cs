@@ -108,7 +108,7 @@ namespace RocketPod
 
             if (missing.Length == 0)
             {
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     $"[Tenpin] Warhead effects on '{def.jsonKey}': all set in the bundle, " +
                     "nothing borrowed.");
                 return false;
@@ -136,7 +136,7 @@ namespace RocketPod
 
             fWarhead.SetValue(ourMissile, ourWarhead);
 
-            Plugin.Log.LogInfo(
+            Plugin.Diag(
                 $"[Tenpin] Warhead effects on '{def.jsonKey}': filled {filled} of " +
                 $"{missing.Length} from '{donorName}'.");
 

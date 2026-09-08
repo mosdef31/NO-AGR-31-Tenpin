@@ -63,7 +63,7 @@ namespace RocketPod
 
             if (rebound == 0 && already == 0) return;
 
-            Plugin.Log.LogInfo(
+            Plugin.Diag(
                 $"[Tenpin] Lit bind: {rebound} material(s) put on '{stock.name}' " +
                 $"from {from}, {already} already on it.");
         }
@@ -138,7 +138,7 @@ namespace RocketPod
 
             foreach (Material m in orphaned) m.shader = shader;
 
-            Plugin.Log.LogInfo(
+            Plugin.Diag(
                 $"[Tenpin] Bound '{shader.name}' to {orphaned.Count} effect " +
                 $"material(s) from {from}.");
         }

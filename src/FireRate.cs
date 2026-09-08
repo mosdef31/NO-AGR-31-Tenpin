@@ -54,7 +54,7 @@ namespace RocketPod
                 if (_logged.Add(mount.jsonKey ?? string.Empty))
                 {
 
-                    Plugin.Log.LogInfo(
+                    Plugin.Diag(
                         $"[Tenpin] '{mount.jsonKey}' ripple {interval:0.###} s " +
                         $"(was {before:0.###} launcher, {infoBefore:0.###} info).");
                 }

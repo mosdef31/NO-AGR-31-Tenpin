@@ -53,7 +53,7 @@ namespace RocketPod
                     {
                         _loggedWrap = true;
 
-                        Plugin.Log.LogInfo(
+                        Plugin.Diag(
                             $"[Tenpin] Wrapped WeaponStation.weaponIndex {index} -> {i} " +
                             $"across {weapons.Count} pod(s).");
                     }

@@ -1,5 +1,38 @@
 # Changelog
 
+## 1.3.0
+
+- **The 18x pod is cleaner.** The grime and soot on the outer body are down to half of
+  what they were. Where the dirt sits has not changed, only how much of it lands.
+- **A shorter Effects menu.** Silly effects, Realistic plume and Nozzle fire seconds are
+  gone as settings and are now fixed at what they always shipped as: the cyan effects
+  off, the reshaped plume on, and the exhaust fire cutting 0.2 seconds after launch.
+  Nothing looks different in the air. If you had changed one of them, the setting falls
+  out of your config file on the next start.
+- **Twelve diagnostic settings became four, and two of those are off the menu.** They
+  used to sit behind the Advanced checkbox, which is the wrong place for the part of the
+  menu that exists so you can send a useful log. All four are still off by default:
+  - **Diagnostics** writes what the mod loaded and how each store was assembled. On the
+    menu, at the bottom of the list.
+  - **ShotTrace** reports what happened on each shot, yours and the AI's. On the menu.
+  - **Dumps** writes the asset and flight-model reference files. Not on the menu; it is
+    still in the config file if a bug report needs it.
+  - **CheckBallistics** scores every launch against the solver. Not on the menu either,
+    and it is the one that costs frames.
+- The genuinely advanced settings are untouched and still behind the Advanced checkbox.
+
+## 1.2.4
+
+- **The heat haze is actually visible now.** Earlier builds claimed this and did not
+  deliver it: the shimmer was being built correctly and drawn twelve centimetres across,
+  which covers almost no pixels and so bends nothing. It is now about the width of the
+  rocket, bends the scene behind it two and a half times harder than the stock aircraft
+  haze, holds full strength for the first half of its life before fading, and is spaced
+  evenly along the flight path so it reads as one column instead of a row of smudges.
+- The game's own heat haze material is untouched. The mod works on its own copy, so no
+  stock aircraft is affected.
+- A full salvo costs what it did. The haze is still scaled down as more rounds go up.
+
 ## 1.2.3
 
 - **The heat haze is visible.** The shimmer behind a burning motor was capped so

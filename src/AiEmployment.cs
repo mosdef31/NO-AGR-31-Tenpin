@@ -68,7 +68,7 @@ namespace RocketPod
 
         internal static void Report(string reason)
         {
-            if (!Plugin.AiReport.Value) return;
+            if (!Plugin.ShotTrace.Value) return;
 
             string who = _who ?? "unknown";
 
@@ -78,13 +78,13 @@ namespace RocketPod
             if (_nextReport.TryGetValue(key, out float next) && now < next) return;
 
             _nextReport[key] = now + Plugin.AiReportSeconds.Value;
-            Plugin.Log.LogInfo($"[Tenpin] {who}: held fire - {reason}");
+            Plugin.Diag($"[Tenpin] {who}: held fire - {reason}");
         }
 
         internal static void ReportEvent(string what)
         {
-            if (!Plugin.AiReport.Value) return;
-            Plugin.Log.LogInfo($"[Tenpin] {_who ?? "unknown"}: {what}");
+            if (!Plugin.ShotTrace.Value) return;
+            Plugin.Diag($"[Tenpin] {_who ?? "unknown"}: {what}");
         }
 
         private static readonly List<Unit> _targetBuffer = new();
@@ -380,7 +380,7 @@ namespace RocketPod
             {
                 _loggedReached = true;
 
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     "[Tenpin] AI employment reached the firing branch for the first time.");
             }
             Vector3 targetPos = known.AsVector3();
@@ -763,14 +763,14 @@ namespace RocketPod
                 {
                     _loggedProfile = true;
 
-                    Plugin.Log.LogInfo(
+                    Plugin.Diag(
                         $"[Tenpin] AI employment is live. Shot at {range:0} m on a " +
                         $"{(brain.Lofted ? "LOFTED" : "LOW")} arc of {brain.ElevationDegrees:0.0} deg.");
-                    Plugin.Log.LogInfo(
+                    Plugin.Diag(
                         $"[Tenpin] Predicted miss {miss.magnitude:0} m against {tolerance:0} m, " +
                         $"budget {budget} round(s)" +
                         (brain.ColumnSize > 1 ? $", column of {brain.ColumnSize}" : "") + ".");
-                    Plugin.Log.LogInfo(
+                    Plugin.Diag(
                         "[Tenpin] Aim point from " +
                         $"{(brain.RoutedPrediction ? "the target's own route" : "extrapolated heading")}.");
                 }

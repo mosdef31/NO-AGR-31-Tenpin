@@ -28,7 +28,7 @@ namespace RocketPod
 
             if (_logged) return;
             _logged = true;
-            Plugin.Log.LogInfo(
+            Plugin.Diag(
                 $"[Tenpin] Nozzle fire stops {after:0.##} s after launch on " +
                 $"{nozzle.Count} system(s); the smoke, the trail and the haze run on.");
         }

@@ -56,7 +56,7 @@ namespace RocketPod
                 {
                     _loggedMissing = true;
 
-                    Plugin.Log.LogInfo(
+                    Plugin.Diag(
                         $"[Tenpin] No round meshes on the prefab ('{containerName}', " +
                         $"'{prefix}*'), so the tubes will not empty.");
                 }

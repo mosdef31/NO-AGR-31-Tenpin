@@ -108,10 +108,10 @@ namespace RocketPod
                         if (s != null) seeker = s.GetSeekerType();
                     }
 
-                    Plugin.Log.LogInfo(
+                    Plugin.Diag(
                         $"[Tenpin] {key}: store card wired - seeker '{seeker}', " +
                         $"${cost * 1000f:0.#}k a round, tolerance {tolerance:0.##}.");
-                    Plugin.Log.LogInfo(
+                    Plugin.Diag(
                         $"[Tenpin] {key}: ${cost * 1000f * mount.ammo:0.#}k a pod of {mount.ammo}.");
                 }
             }

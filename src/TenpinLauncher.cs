@@ -305,7 +305,7 @@ namespace RocketPod
             role.antiSurface = AntiSurface;
             weaponInfo.effectiveness = role;
 
-            Plugin.Log.LogInfo(
+            Plugin.Diag(
                 $"[Tenpin] Anti-surface effectiveness {was:0.00} -> {AntiSurface:0.00}.");
         }
 
@@ -355,7 +355,7 @@ namespace RocketPod
             {
                 _prunedLogged = true;
 
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     "[Tenpin] Removed the swapped-out MissileLauncher from the station.");
             }
         }
@@ -436,17 +436,17 @@ namespace RocketPod
             Transform? p = launchParticles!.transform.parent;
             bool oursToo = p != null && p.IsChildOf(transform);
 
-            Plugin.Log.LogInfo(
+            Plugin.Diag(
                 "[Tenpin] FLASH BIND: " +
                 $"system='{launchParticles.gameObject.name}' " +
                 $"parent='{(p == null ? "(none - ROOT)" : p.name)}' " +
                 $"underThisPod={oursToo}");
-            Plugin.Log.LogInfo(
+            Plugin.Diag(
                 "[Tenpin] FLASH BIND: " +
                 $"space={main.simulationSpace} " +
                 $"customSpace='{(main.customSimulationSpace == null ? "(null)" : main.customSimulationSpace.name)}' " +
                 $"scale={launchParticles.transform.lossyScale}");
-            Plugin.Log.LogInfo(
+            Plugin.Diag(
                 "[Tenpin] FLASH BIND: " +
                 $"systemPos={launchParticles.transform.position} " +
                 $"podPos={transform.position} " +
@@ -456,11 +456,11 @@ namespace RocketPod
             {
                 if (child == launchParticles) continue;
                 ParticleSystem.MainModule cm = child.main;
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     $"[Tenpin] FLASH BIND child: '{child.gameObject.name}' " +
                     $"space={cm.simulationSpace} " +
                     $"customSpace='{(cm.customSimulationSpace == null ? "(null)" : cm.customSimulationSpace.name)}'");
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     $"[Tenpin] FLASH BIND child: emitting={child.emission.enabled} " +
                     $"startSpeed={cm.startSpeed.constantMax:0.##} " +
                     $"lifetime={cm.startLifetime.constantMax:0.###}s " +
@@ -480,12 +480,12 @@ namespace RocketPod
 
             Vector3 back = launchParticles!.transform.TransformPoint(localAt);
 
-            Plugin.Log.LogInfo(
+            Plugin.Diag(
                 "[Tenpin] FLASH EMIT: " +
                 $"tubeWorld={tube.position} " +
                 $"convertedLocal={localAt} " +
                 $"roundTripWorld={back}");
-            Plugin.Log.LogInfo(
+            Plugin.Diag(
                 "[Tenpin] FLASH EMIT: " +
                 $"roundTripError={(back - tube.position).magnitude:0.###}m " +
                 $"systemPos={launchParticles.transform.position} " +

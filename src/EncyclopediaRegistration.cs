@@ -227,7 +227,7 @@ namespace RocketPod
             if (changed && _fixupLogged.Add(key))
             {
 
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     $"[Tenpin] {key}: derived mountName '{expectedName}' and " +
                     $"mass {expectedMass:F0} kg.");
             }

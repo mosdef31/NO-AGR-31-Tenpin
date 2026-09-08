@@ -78,7 +78,7 @@ namespace RocketPod
                 "[Tenpin]   Only the FLAME systems are tinted. Set PlumeTint.Flame and rebuild - " +
                 "it multiplies, so the donor's own fade and alpha survive. No re-export needed.");
 
-            Plugin.Log.LogInfo(sb.ToString().TrimEnd());
+            Plugin.Diag(sb.ToString().TrimEnd());
         }
 
         private static string ColourOf(ParticleSystem.MinMaxGradient g) => g.mode switch

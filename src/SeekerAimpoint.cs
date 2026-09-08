@@ -71,7 +71,7 @@ namespace RocketPod
                 {
                     _loggedLeadOff = true;
 
-                    Plugin.Log.LogInfo(
+                    Plugin.Diag(
                         "[Tenpin] LeadLockedAimpoint is off, so a locked round aims where " +
                         "the target was.");
                 }
@@ -95,7 +95,7 @@ namespace RocketPod
                 _loggedLead = true;
                 float moved = ((Vector3)(leadPoint - target)).magnitude;
 
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     $"[Tenpin] Locked aimpoint led {moved:0} m over " +
                     $"{ballistic.TimeOfFlight:0.0} s, target '{unit.unitName}'.");
             }
@@ -135,13 +135,13 @@ namespace RocketPod
             {
                 _loggedBudget = true;
 
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     $"[Tenpin] Guidance budget active at {mrad:0.##} mrad, allowing " +
                     $"{budget:0} m of correction.");
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     $"[Tenpin] First round missed by {offset.magnitude:0} m at {slant:0} m, " +
                     $"landing {offset.magnitude - budget:0} m short.");
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     $"[Tenpin] Launch speed {launchSpeed:0} m/s gave {relief:0.##}x " +
                     "low-speed relief.");
             }
@@ -305,7 +305,7 @@ namespace RocketPod
                         Vector3 b = marched.ImpactPoint;
                         float shift = new Vector2(b.x - a.x, b.z - a.z).magnitude;
 
-                        Plugin.Log.LogInfo(
+                        Plugin.Diag(
                             $"[Tenpin] Terrain-marched aimpoint: ground at {b.y:0} m ASL " +
                             $"moves the prediction {shift:0} m.");
                     }
@@ -332,10 +332,10 @@ namespace RocketPod
             {
                 _loggedApplied = true;
                 float stockRange = ((Vector3)(knownPos - missile.GlobalPosition())).magnitude;
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     $"[Tenpin] Powered aimpoint active: stock was {stockRange:0} m out, " +
                     $"powered is {slantRange:0} m.");
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     $"[Tenpin] Time of flight {result.TimeOfFlight:0.0} s, {result.Steps} " +
                     $"steps at stepScale {Plugin.AimpointStepScale.Value:0.#}.");
             }

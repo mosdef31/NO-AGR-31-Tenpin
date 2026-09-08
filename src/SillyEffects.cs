@@ -51,7 +51,7 @@ namespace RocketPod
                 if (_motorLogged || touched == 0) return;
                 _motorLogged = true;
 
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     $"[Tenpin] Silly effects ON: the plume was recoloured cyan " +
                     $"({touched} system(s)).");
             }
@@ -142,7 +142,7 @@ namespace RocketPod
                 if (_motorLogged || (cleared == 0 && fx == null)) return;
                 _motorLogged = true;
 
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     $"[Tenpin] Authored effects removed ({cleared} slot(s) " +
                     (fx != null ? $"cleared, '{MotorFxName}' disabled" : "cleared") +
                     $"), borrowing '{Plugin.MotorEffectDonor.Value}'.");
@@ -173,7 +173,7 @@ namespace RocketPod
                 if (_launcherLogged || (!cleared && fx == null)) return;
                 _launcherLogged = true;
 
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     "[Tenpin] The authored launch flash was taken back out and a stock one is " +
                     "borrowed instead.");
             }

@@ -115,7 +115,7 @@ namespace RocketPod
             if (DonorPreference.TryBest(pool, d => d.Key, preference,
                                         out Donor preferred, out string why))
             {
-                if (say) Plugin.Log.LogInfo(
+                if (say) Plugin.Diag(
                     $"[Tenpin] Motor effect donor '{preferred.Key}' - {why}; " +
                     $"{preferred.Flames} flame system(s), {preferred.Lights} light(s).");
                 return preferred;
@@ -123,7 +123,7 @@ namespace RocketPod
 
             if (say && !string.IsNullOrWhiteSpace(preference))
 
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     $"[Tenpin] No donor with fire matched '{preference}', so one was " +
                     "chosen automatically.");
 
@@ -133,7 +133,7 @@ namespace RocketPod
                 .ThenByDescending(d => d.Flames)
                 .First();
 
-            if (say) Plugin.Log.LogInfo(
+            if (say) Plugin.Diag(
                 $"[Tenpin] Motor donor '{pick.Key}': {pick.Flames} flame(s), " +
                 $"{pick.Lights} light(s), burn {pick.Burn:0.#}s.");
             return pick;
@@ -204,7 +204,7 @@ namespace RocketPod
                     ? "  IMPLAUSIBLE - a round is ~2 m long, so this is not its tail."
                     : string.Empty;
 
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     $"[Tenpin] Exhaust point from {meshes.Count} mesh(es): tail " +
                     $"{tailZ:0.###} m, length {noseZ - tailZ:0.##} m.{verdict}");
             }
@@ -248,13 +248,13 @@ namespace RocketPod
             if (_spaceLogged) return;
             _spaceLogged = true;
 
-            Plugin.Log.LogInfo(
+            Plugin.Diag(
                 $"[Tenpin] Motor plume borrowed from '{donorKey}': {systems.Length} system(s) - " +
                 string.Join(", ", seen));
 
             if (fixedCount > 0)
 
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     $"[Tenpin] {fixedCount} of them were in CUSTOM space and were re-based.");
         }
 
@@ -332,12 +332,12 @@ namespace RocketPod
             {
                 _appliedLogged = true;
 
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     $"[Tenpin] Motor effects from '{donor.Key}': {particles.Count} particles, " +
                     $"{trails.Count} trails, {lights.Count} lights, {audio.Count} audio.");
 
                 if (silenced > 0)
-                    Plugin.Log.LogInfo(
+                    Plugin.Diag(
                         $"[Tenpin] Silenced {silenced} authored system(s) on the round.");
             }
 
@@ -406,7 +406,7 @@ namespace RocketPod
             if (removed > 0 && !_glowLogged)
             {
                 _glowLogged = true;
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     $"[Tenpin] Nozzle glow: {removed} flash system(s) removed, and the motor's " +
                     "borrowed Light with them. The jet, the smoke trail and the heat haze are " +
                     "untouched.");
@@ -417,7 +417,7 @@ namespace RocketPod
             {
                 _glowLogged = true;
 
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     $"[Tenpin] Nozzle glow: {shaped} system(s) moved {inset:0.##} m " +
                     $"forward, scaled to {sizeScale:0.##}.");
             }
@@ -455,14 +455,14 @@ namespace RocketPod
             if (!_donorsLogged && found.Count > 0)
             {
                 _donorsLogged = true;
-                Plugin.Log.LogInfo($"[Tenpin] -- Effect donor candidates ({found.Count}) --");
+                Plugin.Diag($"[Tenpin] -- Effect donor candidates ({found.Count}) --");
                 foreach (Donor d in found.OrderBy(d => d.Burn))
-                    Plugin.Log.LogInfo(
+                    Plugin.Diag(
                         $"[Tenpin]   '{d.Key}' burn={d.Burn:0.#}s particles={Flash(d.Fx)} " +
                         $"FLAMES={d.Flames} lights={Lights(d.Fx)} " +
                         $"trails={d.Fx.GetComponentsInChildren<TrailEmitter>(true).Length}");
 
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     "[Tenpin]   flames= is the column that matters; particles= draws no fire.");
             }
 

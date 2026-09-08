@@ -33,11 +33,11 @@ namespace RocketPod
                 if (_surveyed < SurveyLines)
                 {
                     _surveyed++;
-                    Plugin.Log.LogInfo(
+                    Plugin.Diag(
                         $"[Tenpin] Map icon survey {_surveyed}/{SurveyLines}: " +
                         $"unit '{unit.unitName}', def '{unit.definition.unitName}', " +
                         $"ours={(PluginInfo.IsOurUnitName(unit.definition.unitName))}");
-                    Plugin.Log.LogInfo(
+                    Plugin.Diag(
                         $"[Tenpin] Map icon survey {_surveyed}: " +
                         $"sprite '{unit.definition.mapIcon?.name ?? "NULL"}', " +
                         $"size {unit.definition.mapIconSize:0.##}");
@@ -56,11 +56,11 @@ namespace RocketPod
                     _logged = true;
                     Sprite? had = unit.definition.mapIcon;
 
-                    Plugin.Log.LogInfo(
+                    Plugin.Diag(
                         $"[Tenpin] Map icon: the definition had " +
                         (had == null ? "NO sprite" : $"sprite '{had.name}'") +
                         $" at size {unit.definition.mapIconSize:0.##}.");
-                    Plugin.Log.LogInfo(
+                    Plugin.Diag(
                         $"[Tenpin] Replaced with a generated dart at {IconSize}, " +
                         "oriented to the round's heading.");
                 }

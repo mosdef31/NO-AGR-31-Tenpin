@@ -56,7 +56,7 @@ namespace RocketPod
             Armed = !Armed;
             if (!Armed) { Engaged = false; StandDown(); }
 
-            Plugin.Log.LogInfo($"[Tenpin] Tilt assist {(Armed ? "ARMED" : "off")}.");
+            Plugin.Diag($"[Tenpin] Tilt assist {(Armed ? "ARMED" : "off")}.");
         }
 
         private static void StandDown()
@@ -153,7 +153,7 @@ namespace RocketPod
                 {
                     _logged = true;
 
-                    Plugin.Log.LogInfo(
+                    Plugin.Diag(
                         $"[Tenpin] Tilt assist engaged, flying elevation at up to " +
                         $"{authority:P0} of the pitch axis.");
                 }

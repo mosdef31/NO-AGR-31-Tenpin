@@ -43,7 +43,7 @@ namespace RocketPod
                 {
                     _logged = true;
 
-                    Plugin.Log.LogInfo(
+                    Plugin.Diag(
                         $"[Tenpin] Bank limited to {Plugin.AiMaxBankDegrees.Value:0} deg " +
                         "while an AI has the pod selected.");
                 }

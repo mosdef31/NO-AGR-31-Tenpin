@@ -75,7 +75,7 @@ namespace RocketPod
             {
                 _logged = true;
 
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     $"[Tenpin] Launch flash borrowed from {from}, clamped to " +
                     $"{MaxDuration:0.##}s.");
             }

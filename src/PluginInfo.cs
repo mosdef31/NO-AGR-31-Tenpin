@@ -9,7 +9,7 @@ namespace RocketPod
         internal const string GUID = "com.tenpin";
         internal const string Name = "AGR-31 Tenpin";
 
-        internal const string Version = "1.2.3";
+        internal const string Version = "1.3.0";
 
         internal const string MountKey = "AGR31_Tenpin";
         internal const string MountKey19 = "AGR31_Tenpin_19";

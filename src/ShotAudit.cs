@@ -38,7 +38,7 @@ namespace RocketPod
                                     Vector3 targetAtLaunch, float range,
                                     float elevation, float predictedTof)
         {
-            if (!Plugin.AiShotAudit.Value) return;
+            if (!Plugin.ShotTrace.Value) return;
             if (_reported >= Plugin.AiShotAuditCount.Value) return;
 
             _pending[Time.frameCount] = new Shot(
@@ -119,7 +119,7 @@ namespace RocketPod
         {
             try
             {
-                if (!Plugin.AiShotAudit.Value) return;
+                if (!Plugin.ShotTrace.Value) return;
                 if (__instance.definition == null ||
                     !PluginInfo.IsOurRound(__instance.definition.jsonKey)) return;
 
@@ -140,7 +140,7 @@ namespace RocketPod
         {
             try
             {
-                if (!Plugin.AiShotAudit.Value) return;
+                if (!Plugin.ShotTrace.Value) return;
                 if (__instance.definition == null ||
                     !PluginInfo.IsOurRound(__instance.definition.jsonKey)) return;
 

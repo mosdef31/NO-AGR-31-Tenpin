@@ -29,6 +29,7 @@ does not remove keys a new version stopped binding, so an old file keeps dead en
 | `MapMarker` | true |  | Marks the designated ground point on the map, as a diamond in your HUD colour, while the pod is the selected weapon. |
 | `NoseAimBelowKph` | 100 |  | Below this airspeed the impact point is drawn along the aircraft's nose instead of along its velocity. Horizontal only. Fades out over the 40 km/h above the threshold; 0 turns it off. |
 | `TerrainCheck` | true |  | Draws a designated point that is out of sight as a dashed diamond instead of a solid one. |
+| `LostTrackLead` | true |  | When the lock drops, keep the aim point moving on the target's last known velocity instead of dropping back to the aircraft's own impact point. The cue is drawn dashed while it is coasting. |
 | `HideWithGear` | true |  | Hides the weapon HUD while the landing gear is down. |
 | `CockpitOnly` | true |  | Hides the HUD on the external cameras. |
 
@@ -81,7 +82,6 @@ long shot still settles too slowly for you.
 | Key | Default | | Effect |
 |---|---|---|---|
 | `Motor effect donor` | AAM1 |  | Which stock missile's motor effect the rockets borrow, by its internal name. A comma separated list is allowed and the first that has fire wins; empty picks by closest burn time. Read per round. Suggested: AAM1, AGM2, AAM3. |
-| `Silly effects` | false |  | Flies the AGR-31's own cyan effects instead of a borrowed stock plume. |
 
 **The default is a borrowed plume.** The rockets take a stock missile's motor effect
 rather than an authored one, and that is the shipped answer rather than a stopgap: the
@@ -115,21 +115,19 @@ now does nothing. Delete it or regenerate the file.
 | `StrikeFinSweep` | 0.18 |  | Seconds the AGR-51's fins take to swing out once they start. |
 | `WaterBackstop` | true |  | Ends a rocket that goes into the sea and is not set off by the game. Leave this on: without it such a rocket is never removed at all, and enough of them will stutter the frame rate. |
 | `AiForceLoadout` | false |  | Arms every AI flight on a cleared airframe with the 'Saturation and Self Defence' loadout, ignoring LoadoutChance. |
-| `TuningReadout` | false |  | Prints the round's maximum range and the stock damage table at the missions menu. |
-| `DumpPrefabRenderers` | false |  | Dumps the mounted prefab's transforms, meshes, materials, shaders, layers and scales at the missions menu, next to a stock pod's. |
-| `DumpFlightModels` | false |  | Dumps every stock round's drag curve, lift curve, torque, PID and fin area next to ours, sorted by drag per unit mass. |
-| `LaunchTrace` | false |  | Traces the launch path and prints a verdict. Detail for the first eight shots, counters after that, one summary once the salvo goes quiet. |
-| `AiShotAudit` | false |  | Prints, per AI shot, where the salvo landed against where the profile predicted, with the miss distance. |
-| `AiShotAuditCount` | 12 |  | How many audited shots AiShotAudit prints before going quiet. |
-| `AiReport` | false |  | Prints a line each time an AI declines to shoot, naming the reason it held fire. |
-| `AiReportSeconds` | 10 |  | Seconds between repeats of the same AiReport reason. |
-| `CheckBallistics` | false |  | Predicts every launch with the trajectory solver and scores it at impact. Costs three full integrations per launch plus a per- tick sample of every live round; a 42-round salvo is visibly laggy. |
-| `CheckOnlyWeapon` |  |  | Only scores rounds whose unit name contains this text, e.g. \"MLRS\". Empty scores every launch. |
-| `CheckFileName` | rocketpod-ballistics.txt |  | Name of the ballistics file, written under the BepInEx folder. |
+| `Diagnostics` | false |  | Writes this mod's running commentary to the BepInEx log: the asset checks, which pods were attached to which aircraft, how each store was assembled, and the round's maximum range and damage table at the missions menu. |
+| `Dumps` | false | file only | Writes the reference dumps at the missions menu: the mounted prefab's transforms, meshes, materials, shaders and scales next to a stock pod's, and every stock round's drag curve, lift curve, torque, PID and fin area next to ours. |
+| `ShotTrace` | false |  | Reports what happens per shot: the launch path and its verdict, where each AI salvo landed against where the profile predicted, and the reason an AI held fire. |
+| `CheckBallistics` | false | file only | Predicts every launch with the trajectory solver and scores it at impact, into a file under the BepInEx folder. Costs three full integrations per launch plus a per-tick sample of every live round; a 42-round salvo is visibly laggy. Its own key rather than part of ShotTrace because it is the one here that costs frames. |
 
 Every key here is a diagnostic. All off by default, all writing to the log or to a file
 under `BepInEx/`, none of them changing how the weapon flies. With ConfigurationManager
 installed the section sits behind its "Advanced settings" toggle.
+
+**Two of them are marked "file only" and are not drawn in the menu at all.** `Dumps` and
+`CheckBallistics` were taken off the menu on 2026-09-08 at the owner's request. The keys
+still exist and are still read, so either can be turned on by editing
+`BepInEx/config/com.tenpin.cfg` and restarting. Nothing else about them changed.
 
 **They ship rather than being cut** because they are the only way to answer a bug report
 from a machine that is not this one. The pod is an asset mod, and its whole class of
@@ -150,6 +148,14 @@ outside and obvious in these dumps.
 | `[Tuning]` | 1500 m, 170 m/s, 15 to 20 km band |
 | `[ControlRound]` | reachable only with `CheckBallistics` on |
 | `[Diagnostics]` | moved to `[Advanced]`, defaulting to off |
+| `[Effects] Silly effects` | off |
+| `[Effects] Realistic plume` | on |
+| `[Effects] Nozzle fire seconds` | 0.2 s |
+| `[Advanced] TuningReadout` | folded into `Diagnostics` |
+| `[Advanced] DumpPrefabRenderers`, `DumpFlightModels` | folded into `Dumps` |
+| `[Advanced] LaunchTrace`, `AiShotAudit`, `AiReport` | folded into `ShotTrace` |
+| `[Advanced] AiShotAuditCount`, `AiReportSeconds` | 12 shots, 10 s |
+| `[Advanced] CheckOnlyWeapon`, `CheckFileName` | every launch, `rocketpod-ballistics.txt` |
 
 **Ride height changed rather than froze.** One `MountVerticalOffset` key served both
 pods, which could not work: the light is 333 mm across the flats and the heavy 514, so

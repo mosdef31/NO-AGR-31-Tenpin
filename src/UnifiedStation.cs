@@ -56,7 +56,7 @@ namespace RocketPod
 
             if (moved == 0) return;
 
-            Plugin.Log.LogInfo(
+            Plugin.Diag(
                 $"[Tenpin] Repointed {moved} launcher(s) onto {canonicals.Count} " +
                 "shared station(s), one per rocket.");
         }

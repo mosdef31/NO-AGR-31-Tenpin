@@ -60,7 +60,7 @@ namespace RocketPod
                 {
                     _logged = true;
 
-                    Plugin.Log.LogInfo(
+                    Plugin.Diag(
                         $"[Tenpin] Rounds now register as an attack, this one on " +
                         $"'{nearest.unitName}'.");
                 }

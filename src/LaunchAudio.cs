@@ -47,7 +47,7 @@ namespace RocketPod
             {
                 _playedLogged = true;
 
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     $"[Tenpin] Launch report: '{_clip.name}' ({_clip.length:0.##}s) " +
                     $"over {Voices} voices.");
             }
@@ -82,7 +82,7 @@ namespace RocketPod
                     _pool[i] = Configure(go.AddComponent<AudioSource>());
                 }
 
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     $"[Tenpin] Launch report borrowed from {from}: clip '{_clip.name}'.");
                 return true;
             }
@@ -213,7 +213,7 @@ namespace RocketPod
             {
                 _logged = true;
 
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     $"[Tenpin] Impact crack: '{clip.name}' on Missile.nearbyDetonationClip.");
             }
         }

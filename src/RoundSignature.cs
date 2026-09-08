@@ -30,7 +30,7 @@ namespace RocketPod
                 {
                     _logged = true;
 
-                    Plugin.Log.LogInfo(
+                    Plugin.Diag(
                         $"[Tenpin] Round RCS {have:0.###} -> {want:0.###}. " +
                         "Set RoundRCS to 0 to restore it.");
                 }
@@ -95,7 +95,7 @@ namespace RocketPod
                 {
                     _logged = true;
 
-                    Plugin.Log.LogInfo(
+                    Plugin.Diag(
                         $"[Tenpin] Round IR_intensity {want:0.###} on {motors.Length} " +
                         "stage(s). RoundIRSignature false restores it.");
                 }

@@ -42,7 +42,7 @@ namespace RocketPod
         {
             Suspended = !Suspended;
             _released = false;
-            Plugin.Log.LogInfo($"[Tenpin] Release assist {(Suspended ? "OFF - manual trigger" : "on")}.");
+            Plugin.Diag($"[Tenpin] Release assist {(Suspended ? "OFF - manual trigger" : "on")}.");
         }
 
         internal static bool Armed => Plugin.ReleaseAssist.Value && !Suspended;
@@ -79,7 +79,7 @@ namespace RocketPod
                     if (!_loggedRelease)
                     {
                         _loggedRelease = true;
-                        Plugin.Log.LogInfo(
+                        Plugin.Diag(
                             $"[Tenpin] Release assist let a salvo go at {s.Miss:F0} m " +
                             $"against {s.Tolerance:F0} m, closing again past " +
                             $"{s.Tolerance * StrayFactor:F0} m.");
@@ -96,7 +96,7 @@ namespace RocketPod
                 if (!_loggedStop)
                 {
                     _loggedStop = true;
-                    Plugin.Log.LogInfo(
+                    Plugin.Diag(
                         $"[Tenpin] Release assist stopped a salvo at {s.Miss:F0} m, past " +
                         $"the {s.Tolerance * StrayFactor:F0} m stray limit.");
                 }

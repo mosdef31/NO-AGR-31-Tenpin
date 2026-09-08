@@ -71,7 +71,7 @@ namespace RocketPod
                 {
                     _loggedRedirect = true;
 
-                    Plugin.Log.LogInfo(
+                    Plugin.Diag(
                         $"[Tenpin] {targets.Count} targets locked; firing the whole pod " +
                         "at the first.");
                 }

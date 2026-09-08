@@ -40,7 +40,7 @@ namespace RocketPod
                 {
                     _logged = true;
 
-                    Plugin.Log.LogInfo(
+                    Plugin.Diag(
                         $"[Tenpin] Flight-time correction active. Seeker said " +
                         $"{timeToTarget:0.0} s, the solver {corrected:0.0} s.");
                 }
@@ -73,7 +73,7 @@ namespace RocketPod
                 {
                     _terminalLogged = true;
 
-                    Plugin.Log.LogInfo(
+                    Plugin.Diag(
                         "[Tenpin] A round ran its flight time out and stopped steering.");
                 }
 

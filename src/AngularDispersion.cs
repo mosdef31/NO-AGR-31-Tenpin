@@ -41,7 +41,7 @@ namespace RocketPod
             if (!_loggedApplied)
             {
                 _loggedApplied = true;
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     $"[Tenpin] Angular dispersion active at " +
                     $"{Plugin.DispersionMilliradians.Value:0.##} mrad. First round at " +
                     $"{slantRange:0} m, CEP {baseCEP:0.#} -> {effectiveCEP:0.#} m.");

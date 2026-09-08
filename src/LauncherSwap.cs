@@ -42,7 +42,7 @@ namespace RocketPod
             UnityEngine.Object.Destroy(stock);
             _swapped++;
 
-            Plugin.Log.LogInfo(
+            Plugin.Diag(
                 $"[Tenpin] Launcher swap on '{host.name}': " +
                 $"{ours.launchTransforms.Length} tube(s), ripple {ours.fireInterval:0.###} s, " +
                 $"ammo {ours.ammo}.");
@@ -73,7 +73,7 @@ namespace RocketPod
             if (_summaryLogged || (_swapped == 0 && _refused == 0)) return;
             _summaryLogged = true;
 
-            Plugin.Log.LogInfo(
+            Plugin.Diag(
                 $"[Tenpin] Launcher swap: {_swapped} pod(s) on the native path, " +
                 $"{_refused} refused.");
         }

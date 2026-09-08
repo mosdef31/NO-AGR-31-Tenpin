@@ -24,21 +24,27 @@ namespace RocketPod
 
         private const float HazeSpeed = 2f;
 
-        private const float HazeSpacingMetres = 3.0f;
+        private const float HazeSpacingMetres = 2.0f;
 
         private const float HazeSizePerCalibre = 2.0f;
+
+        private const float HazeWidthMetres = 0.60f;
+
+        private const float HazeDistortionBoost = 2.5f;
 
         private const float HazeSpread = 2.2f;
 
         private const float HazeRatePerSecond = 12f;
 
-        private const int HazeMaxParticles = 140;
+        private const int HazeMaxParticles = 220;
 
         private static readonly FieldInfo? _fSegmentLength =
             AccessTools.Field(typeof(TrailEmitter), "segmentLength");
 
         private static bool _logged;
         private static bool _hazeLogged;
+
+        private static float _hazeWidth;
         private static bool _warnedNoSegment;
         private static bool _warnedNoHaze;
 
@@ -69,19 +75,25 @@ namespace RocketPod
                 if (!_logged)
                 {
                     _logged = true;
-                    Plugin.Log.LogInfo(
+                    Plugin.Diag(
                         $"[Tenpin] Plume shaped: {tightened} trail(s) at {spacing:0.#} m " +
                         $"spacing, {jets} flame(s) cut to a jet.");
-                    Plugin.Log.LogInfo(
+                    Plugin.Diag(
                         "[Tenpin] Author a plume on the round in Unity and turn " +
-                        "Effects/RealisticPlume off.");
+                        "the realistic plume off, which is no longer a key.");
                 }
 
                 if (haze && !_hazeLogged)
                 {
                     _hazeLogged = true;
-                    Plugin.Log.LogInfo(
-                        "[Tenpin] Heat haze borrowed from the game's own HeatDistortion.");
+                    Plugin.Diag(
+                        "[Tenpin] Heat haze borrowed from the game's own HeatDistortion, " +
+                        $"{_hazeWidth:0.00} m wide at the nozzle opening to " +
+                        $"{_hazeWidth * HazeSpread:0.00} m, {HazeLifetime:0.00} s of life, " +
+                        $"one every {HazeSpacingMetres:0.#} m, up to {HazeMaxParticles}, " +
+                        $"bent x{HazeDistortionBoost:0.#} harder than the stock aircraft " +
+                        "shimmer. The tenth flight saw nothing at 0.12 m and stock " +
+                        "strength; width and strength multiply, so check both together.");
                 }
             }
             catch (Exception ex)
@@ -196,7 +208,8 @@ namespace RocketPod
             emission.rateOverTime = HazeRatePerSecond * Mathf.Clamp01(salvoScale);
             emission.rateOverDistance = (1f / HazeSpacingMetres) * Mathf.Clamp01(salvoScale);
 
-            float size = RoundCalibre(ours) * HazeSizePerCalibre;
+            float size = Mathf.Max(HazeWidthMetres, RoundCalibre(ours) * HazeSizePerCalibre);
+            _hazeWidth = size;
 
             ParticleSystem.MainModule main = ps.main;
             main.startLifetime = HazeLifetime;
@@ -227,7 +240,7 @@ namespace RocketPod
                 new[]
                 {
                     new GradientAlphaKey(1f, 0f),
-                    new GradientAlphaKey(0.9f, 0.35f),
+                    new GradientAlphaKey(1f, 0.55f),
                     new GradientAlphaKey(0f, 1f),
                 });
 
@@ -238,7 +251,7 @@ namespace RocketPod
             var renderer = go.GetComponent<ParticleSystemRenderer>();
             if (renderer != null)
             {
-                renderer.sharedMaterial = material;
+                renderer.sharedMaterial = HazeMaterialBoosted(material);
                 renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                 renderer.receiveShadows = false;
                 renderer.allowRoll = false;
@@ -249,6 +262,35 @@ namespace RocketPod
             particles.Add(ps);
             return true;
         }
+
+        private static Material HazeMaterialBoosted(Material stock)
+        {
+            if (_hazeBoosted != null) return _hazeBoosted;
+
+            if (!stock.HasProperty(DistortionStrength))
+            {
+                Plugin.Log.LogWarning(
+                    "[Tenpin] The HeatDistortion material has no _DistortionStrength, so " +
+                    "the haze is drawn at the game's own strength and will be faint.");
+                _hazeBoosted = stock;
+                return _hazeBoosted;
+            }
+
+            var copy = new Material(stock) { name = "Tenpin_HeatDistortion" };
+            float was = stock.GetFloat(DistortionStrength);
+            copy.SetFloat(DistortionStrength, was * HazeDistortionBoost);
+            Plugin.Diag(
+                $"[Tenpin] Heat haze drawn on our own copy of HeatDistortion at " +
+                $"_DistortionStrength {was * HazeDistortionBoost:0.###}, x{HazeDistortionBoost:0.#} " +
+                $"the game's {was:0.###}. The stock material is untouched.");
+
+            _hazeBoosted = copy;
+            return _hazeBoosted;
+        }
+
+        private static readonly int DistortionStrength = Shader.PropertyToID("_DistortionStrength");
+
+        private static Material? _hazeBoosted;
 
         private static Material? HazeMaterial()
         {

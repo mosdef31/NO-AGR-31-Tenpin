@@ -185,11 +185,11 @@ namespace RocketPod
             if (!_logged)
             {
                 _logged = true;
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     $"[Tenpin] AI loadout '{LoadoutName}': {pods} pod(s) " +
                     $"({(PrefersHex(aircraft) ? "hex" : "18-tube drum")}), " +
                     $"{airToAir} air-to-air, {guns} gun.");
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     $"[Tenpin] [AI] LoadoutChance = {Plugin.AiLoadoutChance.Value:0.00}" +
                     (Plugin.AiForceLoadout.Value ? ", FORCED by AiForceLoadout" : "") + ".");
             }

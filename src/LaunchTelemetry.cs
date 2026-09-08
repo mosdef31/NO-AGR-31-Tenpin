@@ -45,7 +45,7 @@ namespace RocketPod
 
         private static readonly HashSet<int> _rolesLogged = new HashSet<int>();
 
-        private static bool Verbose => Plugin.LaunchTrace?.Value ?? false;
+        private static bool Verbose => Plugin.ShotTrace?.Value ?? false;
 
         private static float _lastReportAt = -999f;
 

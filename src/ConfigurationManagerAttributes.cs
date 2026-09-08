@@ -5,5 +5,7 @@ internal sealed class ConfigurationManagerAttributes
     public int? Order;
 
     public bool? IsAdvanced;
+
+    public bool? Browsable;
 }
 #pragma warning restore CS0649

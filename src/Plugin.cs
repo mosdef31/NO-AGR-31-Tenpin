@@ -22,6 +22,11 @@ namespace RocketPod
         public static Plugin? Instance { get; private set; }
         public static ManualLogSource Log { get; private set; } = null!;
 
+        internal static void Diag(string message)
+        {
+            if (Diagnostics != null && Diagnostics.Value) Log.LogInfo(message);
+        }
+
         public readonly struct Settled<T>
         {
             public T Value { get; }
@@ -52,33 +57,32 @@ namespace RocketPod
         public static ConfigEntry<KeyCode> TiltAssistKey { get; private set; } = null!;
         public static ConfigEntry<float> TiltAssistAuthority { get; private set; } = null!;
 
-        public static ConfigEntry<bool> SillyEffectsEnabled { get; private set; } = null!;
+        public static Settled<bool> SillyEffectsEnabled { get; } = Fixed(false);
 
-        public static ConfigEntry<bool> RealisticPlume { get; private set; } = null!;
+        public static Settled<bool> RealisticPlume { get; } = Fixed(true);
 
-        public static ConfigEntry<float> NozzleFireSeconds { get; private set; } = null!;
+        public static Settled<float> NozzleFireSeconds { get; } = Fixed(0.2f);
 
         public static ConfigEntry<float> StrikeFinHold { get; private set; } = null!;
         public static ConfigEntry<float> StrikeFinSweep { get; private set; } = null!;
 
         public static ConfigEntry<bool> WaterBackstop { get; private set; } = null!;
 
-        public static ConfigEntry<bool> DumpTuningReadout { get; private set; } = null!;
-        public static ConfigEntry<bool> DumpPrefabRenderers { get; private set; } = null!;
-        public static ConfigEntry<bool> DumpFlightModels { get; private set; } = null!;
+        public static ConfigEntry<bool> Diagnostics { get; private set; } = null!;
+
+        public static ConfigEntry<bool> Dumps { get; private set; } = null!;
+
+        public static ConfigEntry<bool> ShotTrace { get; private set; } = null!;
+
         public static ConfigEntry<bool> CheckBallistics { get; private set; } = null!;
-        public static ConfigEntry<string> CheckOnlyWeapon { get; private set; } = null!;
-        public static ConfigEntry<string> CheckFileName { get; private set; } = null!;
 
-        public static ConfigEntry<bool> LaunchTrace { get; private set; } = null!;
+        public static Settled<int> AiShotAuditCount { get; } = Fixed(12);
 
-        public static ConfigEntry<bool> AiShotAudit { get; private set; } = null!;
+        public static Settled<float> AiReportSeconds { get; } = Fixed(10f);
 
-        public static ConfigEntry<int> AiShotAuditCount { get; private set; } = null!;
+        public static Settled<string> CheckOnlyWeapon { get; } = Fixed(string.Empty);
 
-        public static ConfigEntry<bool> AiReport { get; private set; } = null!;
-
-        public static ConfigEntry<float> AiReportSeconds { get; private set; } = null!;
+        public static Settled<string> CheckFileName { get; } = Fixed("rocketpod-ballistics.txt");
 
         public static Settled<float> HudStepScale { get; } = Fixed(6f);
 
@@ -329,7 +333,7 @@ namespace RocketPod
                     Patch(typeof(AIHeloCombatState_UseMissiles_TenpinPatch));
                     Patch(typeof(Autopilot_AutoAim_BankPatch));
 
-                    if (AiShotAudit.Value)
+                    if (ShotTrace.Value)
                     {
                         Patch(typeof(Missile_OnStartClient_AuditPatch));
                         Patch(typeof(Missile_Detonate_AuditPatch));
@@ -645,32 +649,6 @@ namespace RocketPod
 
                     new ConfigurationManagerAttributes { IsAdvanced = true, Order = 99 }));
 
-            RealisticPlume = Config.Bind(
-                "Effects", "Realistic plume", true,
-                new ConfigDescription(
-                    "Show a short exhaust jet and heat haze instead of a flame, and " +
-                    "a continuous smoke trail instead of separate puffs. Turn off if " +
-                    "large salvos cost frames.",
-                    null,
-                    new ConfigurationManagerAttributes { Order = 98 }));
-
-            NozzleFireSeconds = Config.Bind(
-                "Effects", "Nozzle fire seconds", 0.2f,
-                new ConfigDescription(
-                    "How long the exhaust fire keeps burning after launch, in seconds. " +
-                    "The smoke trail and the heat haze are not affected and run for the " +
-                    "whole motor burn. 0 leaves the fire burning the whole way.",
-                    new AcceptableValueRange<float>(0f, 6f),
-                    new ConfigurationManagerAttributes { Order = 97 }));
-
-            SillyEffectsEnabled = Config.Bind(
-                "Effects", "Silly effects", false,
-                new ConfigDescription(
-                    "Flies the AGR-31's own cyan effects instead of a borrowed stock " +
-                    "plume.",
-                    null,
-                    new ConfigurationManagerAttributes { Order = 100 }));
-
             StrikeFinHold = Config.Bind(
                 "Advanced", "StrikeFinHold", 0.25f,
                 new ConfigDescription(
@@ -694,94 +672,48 @@ namespace RocketPod
                     null,
                     new ConfigurationManagerAttributes { IsAdvanced = true, Order = 98 }));
 
-            DumpTuningReadout = Config.Bind(
-                "Advanced", "TuningReadout", false,
+            Diagnostics = Config.Bind(
+                "Advanced", "Diagnostics", false,
                 new ConfigDescription(
-                    "Prints the round's maximum range and the stock damage table at " +
-                    "the missions menu.",
+                    "Write this mod's running commentary to the BepInEx log - the asset " +
+                    "checks, which pods were attached to which aircraft, how each store was " +
+                    "assembled, and the round's maximum range and damage table at the " +
+                    "missions menu. Off by default. Initialization lines, warnings and " +
+                    "failures always print. Turn it on if you are reporting a problem, then " +
+                    "send the log.",
                     null,
-                    new ConfigurationManagerAttributes { IsAdvanced = true, Order = 100 }));
+                    new ConfigurationManagerAttributes { Order = 4 }));
 
-            DumpPrefabRenderers = Config.Bind(
-                "Advanced", "DumpPrefabRenderers", false,
+            Dumps = Config.Bind(
+                "Advanced", "Dumps", false,
                 new ConfigDescription(
-                    "Dumps the mounted prefab's transforms, meshes, materials, " +
-                    "shaders, layers and scales at the missions menu, next to a stock " +
-                    "pod's.",
+                    "Writes the reference dumps at the missions menu: the mounted prefab's " +
+                    "transforms, meshes, materials, shaders and scales next to a stock pod's, " +
+                    "and every stock round's drag curve, lift curve, torque, PID and fin area " +
+                    "next to ours. Not shown in the menu; edit the config file to turn it on.",
                     null,
-                    new ConfigurationManagerAttributes { IsAdvanced = true, Order = 90 }));
+                    new ConfigurationManagerAttributes { Browsable = false, Order = 3 }));
 
-            DumpFlightModels = Config.Bind(
-                "Advanced", "DumpFlightModels", false,
+            ShotTrace = Config.Bind(
+                "Advanced", "ShotTrace", false,
                 new ConfigDescription(
-                    "Dumps every stock round's drag curve, lift curve, torque, PID " +
-                    "and fin area next to ours, sorted by drag per unit mass.",
+                    "Reports what happens per shot: the launch path and its verdict, where " +
+                    "each AI salvo landed against where the profile predicted, and the reason " +
+                    "an AI held fire.",
                     null,
-                    new ConfigurationManagerAttributes { IsAdvanced = true, Order = 80 }));
-
-            LaunchTrace = Config.Bind(
-                "Advanced", "LaunchTrace", false,
-                new ConfigDescription(
-                    "Traces the launch path and prints a verdict. Detail for the " +
-                    "first eight shots, counters after that, one summary once the " +
-                    "salvo goes quiet.",
-                    null,
-                    new ConfigurationManagerAttributes { IsAdvanced = true, Order = 69 }));
-
-            AiShotAudit = Config.Bind(
-                "Advanced", "AiShotAudit", false,
-                new ConfigDescription(
-                    "Prints, per AI shot, where the salvo landed against where the " +
-                    "profile predicted, with the miss distance.",
-                    null,
-                    new ConfigurationManagerAttributes { IsAdvanced = true, Order = 68 }));
-
-            AiShotAuditCount = Config.Bind(
-                "Advanced", "AiShotAuditCount", 12,
-                new ConfigDescription(
-                    "How many audited shots AiShotAudit prints before going quiet.",
-                    null,
-                    new ConfigurationManagerAttributes { IsAdvanced = true, Order = 67 }));
-
-            AiReport = Config.Bind(
-                "Advanced", "AiReport", false,
-                new ConfigDescription(
-                    "Prints a line each time an AI declines to shoot, naming the " +
-                    "reason it held fire.",
-                    null,
-                    new ConfigurationManagerAttributes { IsAdvanced = true, Order = 66 }));
-
-            AiReportSeconds = Config.Bind(
-                "Advanced", "AiReportSeconds", 10f,
-                new ConfigDescription(
-                    "Seconds between repeats of the same AiReport reason.",
-                    null,
-                    new ConfigurationManagerAttributes { IsAdvanced = true, Order = 65 }));
+                    new ConfigurationManagerAttributes { Order = 2 }));
 
             CheckBallistics = Config.Bind(
                 "Advanced", "CheckBallistics", false,
                 new ConfigDescription(
                     "Predicts every launch with the trajectory solver and scores it " +
-                    "at impact. Costs three full integrations per launch plus a per- " +
-                    "tick sample of every live round; a 42-round salvo is visibly " +
-                    "laggy.",
+                    "at impact, into a file under the BepInEx folder. Costs three full " +
+                    "integrations per launch plus a per-tick sample of every live round; a " +
+                    "42-round salvo is visibly laggy. Its own key rather than part of " +
+                    "ShotTrace because it is the one here that costs frames. Not shown in " +
+                    "the menu; edit the config file to turn it on.",
                     null,
-                    new ConfigurationManagerAttributes { IsAdvanced = true, Order = 70 }));
-
-            CheckOnlyWeapon = Config.Bind(
-                "Advanced", "CheckOnlyWeapon", "",
-                new ConfigDescription(
-                    "Only scores rounds whose unit name contains this text, e.g. " +
-                    "\"MLRS\". Empty scores every launch.",
-                    null,
-                    new ConfigurationManagerAttributes { IsAdvanced = true, Order = 60 }));
-
-            CheckFileName = Config.Bind(
-                "Advanced", "CheckFileName", "rocketpod-ballistics.txt",
-                new ConfigDescription(
-                    "Name of the ballistics file, written under the BepInEx folder.",
-                    null,
-                    new ConfigurationManagerAttributes { IsAdvanced = true, Order = 50 }));
+                    new ConfigurationManagerAttributes { Browsable = false, Order = 1 }));
         }
 
         private void OnDestroy()
@@ -840,9 +772,9 @@ namespace RocketPod
                 WarheadEffects.RunOnce();
                 AssetCheck.RunOnce();
 
-                if (Plugin.DumpFlightModels.Value) FlightModelDump.RunOnce();
-                if (Plugin.DumpTuningReadout.Value) TuningReadout.RunOnce();
-                if (Plugin.DumpPrefabRenderers.Value) PrefabDiagnostics.RunOnce();
+                if (Plugin.Dumps.Value) FlightModelDump.RunOnce();
+                if (Plugin.Diagnostics.Value) TuningReadout.RunOnce();
+                if (Plugin.Dumps.Value) PrefabDiagnostics.RunOnce();
             }
             catch (Exception ex)
             {

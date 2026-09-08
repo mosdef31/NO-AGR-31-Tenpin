@@ -40,12 +40,12 @@ namespace RocketPod
                 {
                     _logged = true;
 
-                    Plugin.Log.LogInfo(
+                    Plugin.Diag(
                         $"[Tenpin] Mount ride heights, from PluginInfo.Mounts: " +
                         string.Join("; ", Array.ConvertAll(
                             PluginInfo.Mounts,
                             m => $"{m.Shape} hangs {m.FlushOffset:0.###} m")));
-                    Plugin.Log.LogInfo(
+                    Plugin.Diag(
                         $"[Tenpin] This spawn was '{weaponMount.jsonKey}' at {y:0.###} m " +
                         $"(prefab authored {p.y:0.###}).");
                 }

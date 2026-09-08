@@ -162,7 +162,7 @@ namespace RocketPod
 
                 if (how.Length > 0)
 
-                    Plugin.Log.LogInfo(
+                    Plugin.Diag(
                         $"[Tenpin] ExtraHardpoints: '{name}' matched by name against " +
                         $"{DescribeAircraft(wm.name, wm)} (on \"{how}\").");
 
@@ -210,7 +210,7 @@ namespace RocketPod
 
                         s.weaponOptions.Add(m);
                         attached++;
-                        Plugin.Log.LogInfo(
+                        Plugin.Diag(
                             $"[Tenpin] Attached '{m.jsonKey}' to {DescribeAircraft(name, wm)}[{i}] " +
                             $"\"{s.name}\" ({s.hardpoints?.Count ?? 0} hardpoint(s)).");
                     }
@@ -221,7 +221,7 @@ namespace RocketPod
 
             if (attached > 0)
             {
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     $"[Tenpin] ExtraHardpoints: {_totalAttached} set(s) attached" +
                     (_passes > 1 ? $" (pass {_passes})" : "") + ".");
 
@@ -229,7 +229,7 @@ namespace RocketPod
                 {
                     _explained = true;
 
-                    Plugin.Log.LogInfo(
+                    Plugin.Diag(
                         "[Tenpin] The bracketed name is the config key; the quoted name " +
                         "is the aircraft's own.");
                 }
@@ -244,14 +244,14 @@ namespace RocketPod
                 {
                     _reportedComplete = true;
                     if (_passes > 1)
-                        Plugin.Log.LogInfo(
+                        Plugin.Diag(
                             $"[Tenpin] ExtraHardpoints: all aircraft found after {_passes} passes.");
                 }
             }
             else if (!_reportedMissing && _passes >= MissingReportPass)
             {
                 _reportedMissing = true;
-                Plugin.Log.LogInfo(
+                Plugin.Diag(
                     "[Tenpin] ExtraHardpoints: not installed, skipped: " +
                     string.Join(", ", missing.ToArray()) + ".");
             }

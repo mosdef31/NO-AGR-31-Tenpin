@@ -111,9 +111,9 @@ namespace RocketPod
 
             float speed = _rb != null ? _rb.velocity.magnitude : 0f;
 
-            Plugin.Log.LogInfo(
+            Plugin.Diag(
                 $"[Tenpin] WATER: round entered the sea {(sea - y):F1} m down at {speed:F0} m/s.");
-            Plugin.Log.LogInfo(
+            Plugin.Diag(
                 $"[Tenpin] WATER: impactFuse {impact}, armed {armed}, " +
                 $"tangible {_missile!.IsTangible()}, disabled {_missile.disabled}.");
         }

@@ -33,10 +33,10 @@ namespace RocketPod
                 fail.Add($"the check itself threw, which is a bug in AssetCheck rather than in the bundle: {ex}");
             }
 
-            foreach (string s in ok) Plugin.Log.LogInfo($"[Tenpin] OK: {s}");
+            foreach (string s in ok) Plugin.Diag($"[Tenpin] OK: {s}");
             foreach (string s in fail) Plugin.Log.LogError($"[Tenpin] FAIL: {s}");
 
-            Plugin.Log.LogInfo(
+            Plugin.Diag(
                 fail.Count == 0
                     ? $"[Tenpin] Asset check passed, {ok.Count} checks."
                     : $"[Tenpin] Asset check found {fail.Count} problem(s), to fix in Unity.");
@@ -445,7 +445,7 @@ namespace RocketPod
                 if (drawable == 0)
                     fail.Add($"the mounted prefab has {renderers.Length} Renderer(s) but none is " +
                              "enabled, active and carrying a material, so nothing is drawn. " +
-                             "DumpPrefabRenderers says which of the three it is.");
+                             "The Dumps key says which of the three it is.");
                 else
                     ok.Add($"mounted prefab has {drawable} drawable renderer(s).");
 

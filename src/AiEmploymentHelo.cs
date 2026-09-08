@@ -329,7 +329,7 @@ namespace RocketPod
                     {
                         _logged = true;
 
-                        Plugin.Log.LogInfo(
+                        Plugin.Diag(
                             $"[Tenpin] A helicopter fired from a pop-up: {range:0} m, " +
                             $"nose up {_commanded:0.0} deg, miss {miss.magnitude:0} m.");
                     }
