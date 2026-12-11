@@ -39,6 +39,7 @@ namespace RocketPod.Hud
         private HudVectorGraphic? _vec;
         private readonly List<TextMeshProUGUI> _texts = new List<TextMeshProUGUI>();
         private TMP_FontAsset? _font;
+        private float _nextFontSearch;
         private bool _fontSearched;
 
         private HudMode _mode = HudMode.Direct;
@@ -1453,6 +1454,13 @@ namespace RocketPod.Hud
 
         private TMP_FontAsset? Font()
         {
+            if (_font != null) return _font;
+            var now = Time.unscaledTime;
+            if (now < _nextFontSearch && _nextFontSearch - now <= 2f) return null;
+            _nextFontSearch = now + 2f;
+            var hud = FlightHud.i;
+            var label = hud != null ? hud.GetComponentInChildren<TextMeshProUGUI>(true) : null;
+            _font = label != null ? label.font : TMP_Settings.defaultFontAsset;
             if (_font != null) return _font;
 
             var any = UnityEngine.Object.FindObjectOfType<TextMeshProUGUI>();
